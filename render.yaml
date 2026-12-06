@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: ipl-auction-war-room
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start -- -H 0.0.0.0 -p $PORT
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: ENABLE_LIVE_CRICKET_API
+        value: "false"
+    # Uncomment and replace with your custom domain once purchased & ready in Render:
+    # domains:
+    #   - iplwarroom.com
+    #   - www.iplwarroom.com

@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js
+.next/
+out/
+build/
+
+# Raw downloaded third-party datasets (regenerable via npm run build:players)
+data/raw/
+
+# Env & OS
+.env
+.env*.local
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
